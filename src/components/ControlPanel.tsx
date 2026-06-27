@@ -1,14 +1,14 @@
 type Props = {
-  onGenerateGc1: () => void;
-  onGenerateElement1: () => void;
-  onGenerateGc2: () => void;
-  onGenerateElement2: () => void;
-  onReset: () => void;
-  onDeleteGcEarly: () => void;
-  onDeleteElementEarly: () => void;
-  onDeleteGcLate: () => void;
-  onDeleteElementLate: () => void;
-};
+  onGenerateGc1: () => void
+  onGenerateElement1: () => void
+  onGenerateGc2: () => void
+  onGenerateElement2: () => void
+  onReset: () => void
+  onDeleteGcEarly: () => void
+  onDeleteElementEarly: () => void
+  onDeleteGcLate: () => void
+  onDeleteElementLate: () => void
+}
 
 export function ControlPanel({
   onGenerateGc1,
@@ -46,15 +46,15 @@ export function ControlPanel({
           グランドクロス早デバフ削除
         </button>
         <button type="button" className="btn btnRemove" onClick={onDeleteElementEarly}>
-          ほのお/津波早デバフ削除
+          ほのお/つなみ早デバフ削除
         </button>
         <button type="button" className="btn btnRemove" onClick={onDeleteGcLate}>
           グランドクロス遅デバフ削除
         </button>
         <button type="button" className="btn btnRemove" onClick={onDeleteElementLate}>
-          ほのお/津波遅デバフ削除
+          ほのお/つなみ遅デバフ削除
         </button>
       </div>
     </section>
-  );
+  )
 }
