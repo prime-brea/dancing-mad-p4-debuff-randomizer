@@ -100,6 +100,14 @@ button {
   gap: 0.5rem;
 }
 
+.deleteButtonGrid {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #2a3344;
+}
+
 .shareActions {
   display: grid;
   gap: 0.5rem;
@@ -128,6 +136,11 @@ button {
 .btnDanger {
   border-color: #b45a5a;
   background: #3a2228;
+}
+
+.btnRemove {
+  border-color: #8a6a5a;
+  background: #3a3028;
 }
 
 .statusList {

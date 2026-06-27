@@ -1,6 +1,15 @@
 import { useCallback, useRef, useState } from 'react'
 import { arrayMove } from '@dnd-kit/sortable'
-import { generateElement1, generateElement2, generateGrandCross1, generateGrandCross2 } from './domain/debuffGenerator'
+import {
+  deleteElementEarlyDebuffs,
+  deleteElementLateDebuffs,
+  deleteGcEarlyDebuffs,
+  deleteGcLateDebuffs,
+  generateElement1,
+  generateElement2,
+  generateGrandCross1,
+  generateGrandCross2,
+} from './domain/debuffGenerator'
 import {
   type PendingGeneration,
   isElement1Advanced,
@@ -99,6 +108,22 @@ function App() {
     })
   }, [])
 
+  const handleDeleteGcEarly = useCallback(() => {
+    setState((prev) => deleteGcEarlyDebuffs(prev))
+  }, [])
+
+  const handleDeleteElementEarly = useCallback(() => {
+    setState((prev) => deleteElementEarlyDebuffs(prev))
+  }, [])
+
+  const handleDeleteGcLate = useCallback(() => {
+    setState((prev) => deleteGcLateDebuffs(prev))
+  }, [])
+
+  const handleDeleteElementLate = useCallback(() => {
+    setState((prev) => deleteElementLateDebuffs(prev))
+  }, [])
+
   return (
     <div className="app">
       <header className="appHeader">
@@ -115,6 +140,10 @@ function App() {
             onGenerateGc2={() => runGeneration(PHASE_TITLES.gc2, generateGrandCross2, isGc2Advanced)}
             onGenerateElement2={() => runGeneration(PHASE_TITLES.element2, generateElement2, isElement2Advanced)}
             onReset={handleReset}
+            onDeleteGcEarly={handleDeleteGcEarly}
+            onDeleteElementEarly={handleDeleteElementEarly}
+            onDeleteGcLate={handleDeleteGcLate}
+            onDeleteElementLate={handleDeleteElementLate}
           />
           <StatusPanel state={state} />
           <SharePanel

@@ -4,6 +4,7 @@ import type {
   AssignedDebuff,
   ElementType,
   GrandCrossResult,
+  PhaseId,
   PhaseTruth,
   RoleGroup,
   RoleId,
@@ -75,6 +76,55 @@ function cloneAssignments(
     next[role] = [...assignments[role]];
   }
   return next;
+}
+
+const GC_PHASES: PhaseId[] = ['gc1', 'gc2'];
+const ELEMENT_PHASES: PhaseId[] = ['element1', 'element2'];
+
+export function deleteDebuffsByCategory(
+  state: AppState,
+  phases: PhaseId[],
+  timing: Timing,
+  message: string,
+): AppState {
+  const assignments = cloneAssignments(state.assignments);
+  for (const role of Object.keys(assignments) as RoleId[]) {
+    assignments[role] = assignments[role].filter(
+      (debuff) => !(phases.includes(debuff.sourcePhase) && debuff.timing === timing),
+    );
+  }
+
+  return {
+    ...state,
+    assignments,
+    message,
+  };
+}
+
+export function deleteGcEarlyDebuffs(state: AppState): AppState {
+  return deleteDebuffsByCategory(state, GC_PHASES, 'early', 'グランドクロス（早）のデバフを削除しました。');
+}
+
+export function deleteGcLateDebuffs(state: AppState): AppState {
+  return deleteDebuffsByCategory(state, GC_PHASES, 'late', 'グランドクロス（遅）のデバフを削除しました。');
+}
+
+export function deleteElementEarlyDebuffs(state: AppState): AppState {
+  return deleteDebuffsByCategory(
+    state,
+    ELEMENT_PHASES,
+    'early',
+    'ほのお/津波（早）のデバフを削除しました。',
+  );
+}
+
+export function deleteElementLateDebuffs(state: AppState): AppState {
+  return deleteDebuffsByCategory(
+    state,
+    ELEMENT_PHASES,
+    'late',
+    'ほのお/津波（遅）のデバフを削除しました。',
+  );
 }
 
 type Gc1GroupAssignment = {
